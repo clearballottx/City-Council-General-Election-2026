@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Royse City May 2, 2026 — Nonpartisan Voter Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0d1f3c;
+    --gold: #c9963e;
+    --gold-light: #e8c27a;
+    --cream: #faf8f3;
+    --text: #1a1a2e;
+    --muted: #5a5a72;
+    --rule: #d4c9b2;
+    --green: #4a7a40;
+    --blue: #3a5fa5;
+    --amber: #b86a00;
+    --note-bg: #fdf6e8;
+    --warn-bg: #fff8ec;
+    --warn-border: #d4880a;
+    --resp-bg: #f0f7f0;
+    --resp-border: #4a7a40;
+    --record-bg: #f0f4fa;
+    --record-border: #3a5fa5;
+    --noresponse-bg: #faf0f0;
+    --noresponse-border: #c05050;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--cream); font-family: 'Source Serif 4', Georgia, serif; color: var(--text); line-height: 1.7; }
+
+  /* MASTHEAD */
+  .masthead { background: var(--navy); color: white; position: relative; overflow: hidden; }
+  .masthead::before { content:''; position:absolute; inset:0; background:repeating-linear-gradient(90deg,transparent,transparent 60px,rgba(201,150,62,.07) 60px,rgba(201,150,62,.07) 61px); pointer-events:none; }
+  .masthead-inner { max-width: 960px; margin: 0 auto; padding: 48px 24px 40px; position: relative; z-index: 1; }
+  .kicker { font-family:'JetBrains Mono',monospace; font-size:.67rem; font-weight:600; letter-spacing:.18em; color:var(--gold); text-transform:uppercase; margin-bottom:12px; display:flex; align-items:center; gap:10px; }
+  .kicker::before,.kicker::after { content:''; display:block; height:1px; background:var(--gold); opacity:.5; flex:1 1 auto; max-width:36px; }
+  .masthead h1 { font-family:'Playfair Display',Georgia,serif; font-size:clamp(1.9rem,5vw,3.2rem); font-weight:900; line-height:1.12; color:white; margin-bottom:8px; }
+  .masthead h1 span { color:var(--gold); }
+  .masthead-sub { font-size:1rem; color:rgba(255,255,255,.72); font-weight:300; margin-bottom:22px; font-style:italic; }
+  .chips { display:flex; flex-wrap:wrap; gap:8px; font-family:'JetBrains Mono',monospace; font-size:.69rem; }
+  .chip { background:rgba(201,150,62,.15); border:1px solid rgba(201,150,62,.32); color:var(--gold-light); padding:4px 11px; border-radius:3px; letter-spacing:.07em; }
+
+  /* NOTICE BAR */
+  .notice { background:#1c2e50; border-bottom:1px solid rgba(201,150,62,.3); padding:14px 24px; }
+  .notice-inner { max-width:960px; margin:0 auto; display:flex; align-items:flex-start; gap:12px; font-size:.87rem; color:rgba(255,255,255,.78); line-height:1.6; }
+  .notice-inner strong { color:var(--gold-light); }
+
+  /* BANNER */
+  .banner { background:var(--note-bg); border-top:3px solid var(--gold); border-bottom:1px solid var(--rule); padding:15px 24px; }
+  .banner-inner { max-width:960px; margin:0 auto; font-size:.9rem; color:#4a3d28; line-height:1.65; }
+  .banner-inner strong { color:#2a1e08; }
+
+  /* MAIN */
+  .main { max-width:960px; margin:0 auto; padding:36px 24px 60px; }
+
+  /* SECTION HEADER */
+  .section-header { display:flex; align-items:baseline; gap:14px; margin-top:52px; margin-bottom:8px; padding-bottom:10px; border-bottom:2px solid var(--navy); }
+  .section-header:first-child { margin-top:0; }
+  .splace { font-family:'JetBrains Mono',monospace; font-size:.66rem; font-weight:600; letter-spacing:.15em; color:var(--gold); text-transform:uppercase; white-space:nowrap; }
+  .section-header h2 { font-family:'Playfair Display',Georgia,serif; font-size:1.5rem; font-weight:700; color:var(--navy); }
+
+  /* OFFICE BOX */
+  .office-box { background:white; border-left:3px solid var(--navy); padding:12px 17px; margin-bottom:18px; font-size:.87rem; color:var(--muted); line-height:1.65; }
+  .office-box strong { color:var(--text); }
+  .office-box a { color:var(--navy); text-decoration:underline; text-underline-offset:3px; }
+
+  /* FINANCE BAR */
+  .finance-bar { background:#f0f4fa; border:1px solid #c0d0e8; border-radius:4px; padding:10px 14px; margin-bottom:18px; font-size:.83rem; color:var(--muted); line-height:1.6; }
+  .finance-bar strong { color:var(--text); }
+  .finance-bar a { color:var(--navy); font-weight:600; }
+
+  /* COMPARISON CHART */
+  .compare { background:white; border:1px solid var(--rule); border-radius:5px; padding:18px 18px 14px; margin-bottom:22px; }
+  .compare-title { font-family:'JetBrains Mono',monospace; font-size:.59rem; font-weight:600; letter-spacing:.15em; text-transform:uppercase; color:var(--gold); margin-bottom:14px; display:flex; align-items:center; gap:10px; }
+  .compare-title::after { content:''; flex:1; height:1px; background:var(--rule); }
+  .legend { display:flex; flex-wrap:wrap; gap:12px; margin-bottom:16px; }
+  .li { display:flex; align-items:center; gap:6px; font-size:.75rem; color:var(--muted); }
+  .ldot { width:10px; height:10px; border-radius:50%; flex-shrink:0; }
+  .axis { margin-bottom:15px; }
+  .aname { font-size:.77rem; font-weight:600; color:var(--text); margin-bottom:4px; }
+  .atag { display:inline-block; font-family:'JetBrains Mono',monospace; font-size:.54rem; padding:1px 5px; border-radius:2px; margin-left:5px; vertical-align:middle; }
+  .tr { background:#dde8f5; color:#1e3f7a; }
+  .ts { background:#e6f0de; color:#2e5a22; }
+  .aends { display:flex; justify-content:space-between; font-family:'JetBrains Mono',monospace; font-size:.58rem; color:var(--muted); margin-bottom:5px; }
+  .brow { margin-bottom:5px; }
+  .bmeta { display:flex; justify-content:space-between; font-size:.69rem; margin-bottom:2px; }
+  .bname { color:var(--muted); }
+  .bval { font-family:'JetBrains Mono',monospace; font-size:.6rem; color:var(--muted); max-width:60%; text-align:right; }
+  .btrack { height:8px; background:#eee; border-radius:4px; overflow:hidden; }
+  .bfill { height:100%; border-radius:4px; }
+  .sends { display:flex; justify-content:space-between; font-family:'JetBrains Mono',monospace; font-size:.58rem; color:var(--muted); margin-bottom:5px; }
+  .strack { position:relative; height:7px; border-radius:4px; background:linear-gradient(to right,#4a7a40,#e8e0d0 50%,#3a5fa5); margin-bottom:10px; }
+  .smark { position:absolute; top:50%; transform:translate(-50%,-50%); width:26px; height:26px; border-radius:50%; border:2.5px solid white; box-shadow:0 1px 4px rgba(0,0,0,.22); display:flex; align-items:center; justify-content:center; font-family:"JetBrains Mono",monospace; font-size:.52rem; font-weight:700; color:white; cursor:default; }
+  .slab { display:none; }
+  .cnote { font-size:.72rem; color:var(--muted); font-style:italic; border-top:1px solid var(--rule); padding-top:8px; margin-top:4px; line-height:1.5; }
+
+  /* CANDIDATE CARD */
+  .card { border-radius:5px; overflow:hidden; border:1px solid var(--rule); background:white; margin-bottom:20px; }
+  .card.inc { border-color:var(--green); }
+  .card.chl { border-color:var(--blue); }
+  .card-head { padding:12px 18px 10px; display:flex; justify-content:space-between; align-items:flex-start; gap:8px; flex-wrap:wrap; }
+  .inc .card-head { background:#eef3ec; border-bottom:1px solid var(--green); }
+  .chl .card-head { background:#eef1f8; border-bottom:1px solid var(--blue); }
+  .card-name { font-family:'Playfair Display',Georgia,serif; font-size:1.1rem; font-weight:700; color:var(--navy); }
+  .badge { font-family:'JetBrains Mono',monospace; font-size:.57rem; font-weight:600; letter-spacing:.1em; text-transform:uppercase; padding:3px 8px; border-radius:2px; white-space:nowrap; flex-shrink:0; margin-top:3px; }
+  .bi { background:var(--green); color:white; }
+  .bc { background:var(--blue); color:white; }
+
+  /* TWO-COLUMN CARD BODY */
+  .card-cols { display:grid; grid-template-columns:1fr 1fr; gap:0; }
+  .card-col { padding:16px 18px; border-right:1px solid var(--rule); }
+  .card-col:last-child { border-right:none; }
+  .card-col-full { padding:0 18px 16px; }
+
+  .fl { font-family:'JetBrains Mono',monospace; font-size:.58rem; font-weight:600; letter-spacing:.13em; color:var(--gold); text-transform:uppercase; margin-bottom:4px; }
+  .ft { font-size:.86rem; color:var(--text); line-height:1.6; margin-bottom:12px; }
+  .ft:last-child { margin-bottom:0; }
+  .ft em { color:var(--muted); font-style:italic; font-size:.83rem; }
+  .ft a { color:var(--navy); text-decoration:underline; text-underline-offset:3px; }
+
+  /* RESPONSE BLOCKS */
+  .resp-block { border-radius:4px; padding:14px 16px; margin:0 18px 16px; }
+  .resp-block.answered { background:var(--resp-bg); border:1px solid var(--resp-border); }
+  .resp-block.record { background:var(--record-bg); border:1px solid var(--record-border); }
+  .resp-block.no-response { background:var(--noresponse-bg); border:1px solid var(--noresponse-border); }
+  .resp-block.warn { background:var(--warn-bg); border:1px solid var(--warn-border); }
+
+  .resp-label { font-family:'JetBrains Mono',monospace; font-size:.57rem; font-weight:600; letter-spacing:.13em; text-transform:uppercase; margin-bottom:10px; display:flex; align-items:center; gap:8px; }
+  .resp-label::after { content:''; flex:1; height:1px; }
+  .answered .resp-label { color:#2e5a22; }
+  .answered .resp-label::after { background:#a0c090; }
+  .record .resp-label { color:#1e3f7a; }
+  .record .resp-label::after { background:#a0b8d8; }
+  .no-response .resp-label { color:#8a2020; }
+  .no-response .resp-label::after { background:#d09090; }
+  .warn .resp-label { color:var(--amber); }
+  .warn .resp-label::after { background:#e8c070; }
+
+  .q-item { margin-bottom:14px; padding-bottom:14px; border-bottom:1px solid rgba(0,0,0,.07); }
+  .q-item:last-child { margin-bottom:0; padding-bottom:0; border-bottom:none; }
+  .q-num { font-family:'JetBrains Mono',monospace; font-size:.62rem; font-weight:600; color:var(--gold); margin-bottom:4px; }
+  .q-text { font-size:.78rem; color:var(--muted); font-style:italic; margin-bottom:6px; line-height:1.5; }
+  .q-answer { font-size:.87rem; color:var(--text); line-height:1.65; }
+  .q-answer p { margin-bottom:8px; }
+  .q-answer p:last-child { margin-bottom:0; }
+  .q-answer ul { padding-left:18px; margin:6px 0; }
+  .q-answer li { margin-bottom:4px; font-size:.85rem; }
+  .record-line { font-size:.83rem; color:var(--text); line-height:1.65; margin-bottom:8px; }
+  .record-line:last-child { margin-bottom:0; }
+  .record-source { font-family:'JetBrains Mono',monospace; font-size:.59rem; color:var(--muted); margin-top:10px; padding-top:8px; border-top:1px solid #c0d0e8; line-height:1.5; }
+  .record-source a { color:var(--blue); }
+  .warn-source { font-family:'JetBrains Mono',monospace; font-size:.59rem; color:var(--muted); margin-top:10px; padding-top:8px; border-top:1px solid #e8c070; line-height:1.5; }
+
+  /* DATES */
+  .dates-section { margin-top:52px; }
+  .dtitle { font-family:'Playfair Display',Georgia,serif; font-size:1.25rem; font-weight:700; color:var(--navy); border-bottom:2px solid var(--navy); padding-bottom:9px; margin-bottom:13px; }
+  .dgrid { border:1px solid var(--rule); border-radius:4px; overflow:hidden; background:white; }
+  .drow { display:grid; grid-template-columns:125px 1fr; border-bottom:1px solid var(--rule); }
+  .drow:last-child { border-bottom:none; }
+  .drow.hl { background:var(--navy); }
+  .drow.hl .dl,.drow.hl .dd { color:white; }
+  .dl { padding:9px 13px; font-family:'JetBrains Mono',monospace; font-size:.7rem; font-weight:600; color:var(--navy); background:rgba(13,31,60,.04); border-right:1px solid var(--rule); display:flex; align-items:center; }
+  .drow.hl .dl { background:rgba(255,255,255,.1); border-right-color:rgba(255,255,255,.2); }
+  .dd { padding:9px 15px; font-size:.86rem; color:var(--text); display:flex; align-items:center; }
+  .vbox { background:white; border:1px solid var(--rule); border-radius:4px; padding:20px; margin-top:13px; }
+  .vbox h3 { font-family:'Playfair Display',Georgia,serif; font-size:1.05rem; font-weight:700; color:var(--navy); margin-bottom:9px; }
+  .vbox p { font-size:.86rem; color:var(--muted); margin-bottom:8px; line-height:1.63; }
+  .vbox strong { color:var(--text); }
+  .lrow { display:flex; flex-wrap:wrap; gap:7px; margin-top:13px; }
+  .lbtn { display:inline-block; background:var(--navy); color:white!important; padding:7px 12px; border-radius:3px; font-family:'JetBrains Mono',monospace; font-size:.63rem; letter-spacing:.07em; text-decoration:none!important; font-weight:600; }
+
+  /* QUAL */
+  .qual-section { margin-top:38px; }
+  .qtitle { font-family:'Playfair Display',Georgia,serif; font-size:1.25rem; font-weight:700; color:var(--navy); border-bottom:2px solid var(--navy); padding-bottom:9px; margin-bottom:13px; }
+  .qgrid { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:8px; }
+  .qi { background:white; border:1px solid var(--rule); border-radius:3px; padding:9px 13px; font-size:.85rem; display:flex; gap:8px; align-items:flex-start; }
+  .qck { color:var(--green); flex-shrink:0; line-height:1.4; }
+  .rbox { background:var(--note-bg); border:1px solid var(--gold); border-radius:4px; padding:15px 18px; margin-top:13px; font-size:.85rem; line-height:1.7; }
+  .rbox strong { color:#3a2800; }
+  .rbox a { color:#7a4a00; font-weight:600; }
+
+  .race-div { height:1px; background:var(--rule); margin:48px 0; }
+
+  /* FOOTER */
+  .footer { background:var(--navy); color:rgba(255,255,255,.67); padding:28px 24px; font-size:.8rem; line-height:1.7; margin-top:56px; }
+  .fi { max-width:960px; margin:0 auto; }
+  .footer strong { color:white; }
+  .footer a { color:var(--gold-light); }
+  .footer em { color:rgba(255,255,255,.44); }
+  .frule { border:none; border-top:1px solid rgba(255,255,255,.14); margin:14px 0; }
+
+  @media(max-width:680px){
+    .card-cols { grid-template-columns:1fr; }
+    .card-col { border-right:none; border-bottom:1px solid var(--rule); }
+    .card-col:last-child { border-bottom:none; }
+    .drow { grid-template-columns:95px 1fr; }
+    .strack { margin-bottom:32px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="masthead">
+  <div class="masthead-inner">
+    <div class="kicker">Royse City, Texas &nbsp;·&nbsp; Nonpartisan Voter Guide</div>
+    <h1>May 2, 2026<br><span>City Council General Election</span></h1>
+    <p class="masthead-sub">Places 2, 4 &amp; 6 — Every candidate. Every response. Every public record. No endorsements.</p>
+    <div class="chips">
+      <span class="chip">📅 Election Day: Sat., May 2</span>
+      <span class="chip">🗳 Early Voting: Apr. 20–28</span>
+      <span class="chip">⚠ No voting Apr. 21 (San Jacinto Day)</span>
+      <span class="chip">🏛 Rockwall County</span>
+    </div>
+  </div>
+</div>
+
+<div class="notice">
+  <div class="notice-inner">
+    <span>🔍</span>
+    <div><strong>How this guide was built:</strong> All seven candidates were contacted with identical questions. Challengers were reached via Facebook Messenger. All three incumbents were contacted via both Facebook Messenger and their publicly listed city email addresses. Responses are published verbatim and unedited. For candidates who had not yet responded, their public voting record, documented statements, and official actions are presented with source links. <strong>This guide will be updated with any additional responses received before Election Day, May 2.</strong> Research current as of April 27, 2026.</div>
+  </div>
+</div>
+
+<div class="banner">
+  <div class="banner-inner">
+    <strong>What is this election?</strong> On May 2, 2026, Royse City voters choose representatives for City Council Places 2, 4, and 6. These are nonpartisan races decided by simple majority. Terms are two years. <strong>This is NOT the May 26 Primary Runoff</strong> — two completely separate elections.
+  </div>
+</div>
+
+<div class="main">
+
+<!-- ══════════════════════════════════
+     PLACE NO. 2
+══════════════════════════════════ -->
+<div class="section-header">
+  <span class="splace">Council Place No. 2</span>
+  <h2>Three-Way Race</h2>
+</div>
+
+<div class="office-box">
+  <strong>What does a City Council member do?</strong> Sets local policy, adopts the city budget, approves contracts and development, sets tax rates, hires/fires the City Manager. Each Place is a city-wide at-large seat — no geographic districts. <a href="https://www.roysecity.com/223/City-Council" target="_blank">→ Official City Council page</a>
+</div>
+
+<div class="finance-bar">
+  <strong>Campaign Finance:</strong> Only Clay Ellis filed a 2026 pre-election report with Royse City. Neither Connors nor Tancredi filed any campaign finance disclosure — meaning either no money was raised/spent above the $500 filing threshold, or they have not yet complied. <a href="https://www.roysecity.com/347/Campaign-Finance-Reports" target="_blank">→ View all filings</a>
+</div>
+
+<!-- COMPARISON — PLACE 2 -->
+<div class="compare">
+  <div class="compare-title">At-a-Glance Comparison — Place No. 2</div>
+  <div class="legend">
+    <div class="li"><div class="ldot" style="background:#1a3a6b"></div> Clay Ellis (Incumbent)</div>
+    <div class="li"><div class="ldot" style="background:#4a6fa5"></div> Tim Connors (Challenger)</div>
+    <div class="li"><div class="ldot" style="background:#7a9ec0"></div> Cindy Tancredi (Challenger)</div>
+  </div>
+  <div class="axis">
+    <div class="aname">Years of Public &amp; Civic Service <span class="atag tr">Record</span></div>
+    <div class="aends"><span>No public record</span><span>Extensive record</span></div>
+    <div class="brow"><div class="bmeta"><span class="bname">Clay Ellis</span><span class="bval">18 yrs council · former mayor · CDC · Heritage boards</span></div><div class="btrack"><div class="bfill" style="width:95%;background:#1a3a6b"></div></div></div>
+    <div class="brow"><div class="bmeta"><span class="bname">Tim Connors</span><span class="bval">HOA president · small business · consultant</span></div><div class="btrack"><div class="bfill" style="width:18%;background:#4a6fa5"></div></div></div>
+    <div class="brow"><div class="bmeta"><span class="bname">Cindy Tancredi</span><span class="bval">No public record found</span></div><div class="btrack"><div class="bfill" style="width:5%;background:#7a9ec0;opacity:.5"></div></div></div>
+  </div>
+  <div class="axis">
+    <div class="aname">Growth Stance <span class="atag ts">Stated / Record</span></div>
+    <div class="sends"><span>Cautious / Managed Growth</span><span>Pro-Development</span></div>
+    <div class="strack">
+      <div class="smark" style="left:68%;background:#1a3a6b" title="Clay Ellis">CE</div>
+      <div class="smark" style="left:25%;background:#4a6fa5" title="Tim Connors">TC</div>
+      <div class="smark" style="left:50%;background:#7a9ec0;opacity:.7" title="Cindy Tancredi (unknown)">CT</div>
+    </div>
+  </div>
+  <div class="axis">
+    <div class="aname">Government Experience <span class="atag tr">Record</span></div>
+    <div class="aends"><span>Complete outsider</span><span>Deep govt insider</span></div>
+    <div class="brow"><div class="bmeta"><span class="bname">Clay Ellis</span><span class="bval">18 yrs council · former mayor · multiple boards</span></div><div class="btrack"><div class="bfill" style="width:95%;background:#1a3a6b"></div></div></div>
+    <div class="brow"><div class="bmeta"><span class="bname">Tim Connors</span><span class="bval">No prior government role · HOA leadership only</span></div><div class="btrack"><div class="bfill" style="width:10%;background:#4a6fa5"></div></div></div>
+    <div class="brow"><div class="bmeta"><span class="bname">Cindy Tancredi</span><span class="bval">No public record found</span></div><div class="btrack"><div class="bfill" style="width:5%;background:#7a9ec0;opacity:.5"></div></div></div>
+  </div>
+  <div class="cnote">Ellis: 18-yr record; CDC bio states "Royse City has doubled in population twice and is expected to do so again!" — framing growth as an asset. Connors: three-part platform explicitly calls for infrastructure-first managed growth. Tancredi: no platform found. Growth stance for Tancredi centered at unknown.</div>
+</div>
+
+<!-- ── CLAY ELLIS ── -->
+<div class="card inc">
+  <div class="card-head">
+    <div class="card-name">Clay Ellis</div>
+    <span class="badge bi">Incumbent · Mayor Pro Tem · Place 2</span>
+  </div>
+  <div class="card-cols">
+    <div class="card-col">
+      <div class="fl">Background</div>
+      <div class="ft">Elected to council May 2008. Served as Mayor 2021 (filled unexpired term). Royse City resident and business owner (Bob Ellis Insurance) since 2003. Heritage Preservation Committee 2008–2020; CDC Board of Directors. Active Rotarian. <a href="https://www.roysecity.com/229/Clay-Ellis" target="_blank">→ Official profile</a></div>
+      <div class="fl">Campaign</div>
+      <div class="ft">Slogan not publicly stated. Only candidate in Place 2 race to file a 2026 campaign finance report. Running on 18-year record.</div>
+    </div>
+    <div class="card-col">
+      <div class="fl">Public Record on Key Issues</div>
+      <div class="ft">Voted with full council to reduce property tax rate from $0.584 (2024) to $0.578 (2025). Consistent votes approving residential subdivision plats throughout Royse City's growth period. CDC bio: <em>"Royse City has doubled in population twice and is expected to do so again!"</em></div>
+    </div>
+  </div>
+  <div class="resp-block record">
+    <div class="resp-label">📋 Public Record — No Direct Response Received as of April 27</div>
+    <div class="q-item">
+      <div class="q-num">Q1 — Growth &amp; Infrastructure</div>
+      <div class="q-text">Royse City has grown from 14,000 to over 32,000 residents since 2020. Would you vote to pause or slow new residential development approvals until roads, water infrastructure, and school capacity catch up — or do you believe development and infrastructure can be built in parallel? Please be specific.</div>
+      <div class="record-line">No individual statement found. Voting record shows consistent approval of residential plat applications throughout Royse City's growth period. The council unanimously approved multiple PID bond issues and subdivision plats in 2025 council sessions.</div>
+    </div>
+    <div class="q-item">
+      <div class="q-num">Q2 — Public Safety Staffing</div>
+      <div class="q-text">The Royse City Professional Firefighters Association has made clear they feel public safety resources are not keeping pace with growth. If elected, what specific action would you take in your first term to address fire, EMS, and police staffing and equipment needs?</div>
+      <div class="record-line">Council voted unanimously to approve a new EMS partnership with AMR (American Medical Response), launching January 2026. No individual statement from Ellis found on firefighter staffing concerns.</div>
+    </div>
+    <div class="q-item">
+      <div class="q-num">Q3 — Developer Relationships</div>
+      <div class="q-text">Royse City is in a rapidly growing area where developer relationships are central to how growth is managed. What does the current environment tell you about how the city manages its relationship with large developers — and what would you do differently?</div>
+      <div class="record-line"><strong>Important clarification:</strong> The D.R. Horton lawsuit is against <em>Rockwall County</em>, not Royse City. The dispute centers on whether the county can require D.R. Horton to pay for infrastructure at the River Rock development in the unincorporated southern part of the county. Royse City City Council has no direct role in this litigation. The question was reframed to ask about the city's own developer relationship management.</div>
+    </div>
+    <div class="q-item">
+      <div class="q-num">Q4 — Property Tax Rate</div>
+      <div class="q-text">Would you commit to holding or reducing the city property tax rate during your term, or do you believe the demands of a growing city require increased revenue? How would you prioritize the budget?</div>
+      <div class="record-line">The full council, including Ellis, voted to reduce Royse City's tax rate from $0.584 (2024) to $0.578 (2025) — a decrease of 0.6 cents per $100 valuation, consistent with growth-driven new construction adding to the tax base.</div>
+    </div>
+    <div class="q-item">
+      <div class="q-num">Q5 — Resident Access &amp; Transparency</div>
+      <div class="q-text">If a resident has a concern about a zoning decision or development approval, what is the realistic path for them to be heard — and what would you do to make that process more accessible than it is today?</div>
+      <div class="record-line">No individual statement found. Royse City holds regular public council meetings with a Citizen Participation section open to all residents.</div>
+    </div>
+    <div class="record-source">Sources: <a href="https://www.roysecity.com/229/Clay-Ellis" target="_blank">roysecity.com/229/Clay-Ellis</a> · <a href="https://www.roysecityheraldbanner.com/opinion/columns/tax-primer-for-rockwall-county-property-owners/article_fed65234-751a-11ef-99dc-bbc78a07b270.html" target="_blank">Herald-Banner tax rate column, Sept. 2025</a> · Royse City council minutes 2025 · <a href="https://www.roysecity.com/347/Campaign-Finance-Reports" target="_blank">Campaign finance filings</a></div>
+  </div>
+</div>
+
+<!-- ── TIM CONNORS ── -->
+<div class="card chl">
+  <div class="card-head">
+    <div class="card-name">Tim Connors</div>
+    <span class="badge bc">Challenger · Place 2</span>
+  </div>
+  <div class="card-cols">
+    <div class="card-col">
+      <div class="fl">Background</div>
+      <div class="ft">General consultant; former brick-and-mortar small business owner. Career began in blue-collar manufacturing and repair. Former president of his neighborhood HOA — budgeting, maintenance, and property values. No prior elected office.</div>
+      <div class="fl">Campaign</div>
+      <div class="ft">Slogan: <strong>"Quality of Life Comes First."</strong> Attended Rockwall County Republican Women meet &amp; greet, April 13. Campaign active on Royse City community Facebook group. No campaign website. No finance filing.</div>
+    </div>
+    <div class="card-col">
+      <div class="fl">Stated Platform (3 priorities)</div>
+      <div class="ft">1. <strong>Responsible growth</strong> — align development with infrastructure capacity and neighborhood stability.<br><br>2. <strong>Residents-first representation</strong> — transparency and direct accessibility.<br><br>3. <strong>Community infrastructure</strong> — traffic flow, pedestrian access, water security, neighborhood amenities.</div>
+    </div>
+  </div>
+  <div class="resp-block answered">
+    <div class="resp-label">✅ Candidate Response — Received April 26, 2026</div>
+    <div class="q-item">
+      <div class="q-num">Q1 — Growth &amp; Infrastructure</div>
+      <div class="q-text">Royse City has grown from 14,000 to over 32,000 residents since 2020. Would you vote to pause or slow new residential development approvals until roads, water infrastructure, and school capacity catch up — or do you believe development and infrastructure can be built in parallel? Please be specific.</div>
+      <div class="q-answer">
+        <p>Growth itself isn't the problem, losing alignment between growth and infrastructure is.</p>
+        <p>I would not support blanket moratoriums, but I would support slowing or conditioning approvals when roads, water, and public services are clearly not keeping pace. That means tying development approvals to measurable infrastructure readiness vs projections or assumptions.</p>
+        <p>Going forward, areas of focus include:</p>
+        <ul>
+          <li>Clear infrastructure benchmarks tied to approvals</li>
+          <li>Stronger development agreements with defined timelines</li>
+          <li>Better coordination with TXDOT and county partners before approvals are granted</li>
+        </ul>
+        <p>We can grow responsibly, but only if there is discipline in the process and infrastructure is keeping up in real time…not playing catch-up after the fact.</p>
+      </div>
+    </div>
+    <div class="q-item">
+      <div class="q-num">Q2 — Public Safety Staffing</div>
+      <div class="q-text">The Royse City Professional Firefighters Association has made clear they feel public safety resources are not keeping pace with growth. If elected, what specific action would you take in your first term to address fire, EMS, and police staffing and equipment needs?</div>
+      <div class="q-answer">
+        <p>Public safety is essential to quality of life, and staffing is a key part of that conversation.</p>
+        <p>Royse City has made visible investments in facilities and equipment in recent years. At the same time, maintaining adequate staffing levels as the population grows remains an ongoing challenge, especially in a competitive hiring environment for police, fire, and EMS.</p>
+        <p>A constructive approach would focus on:</p>
+        <ul>
+          <li>Working with department leadership to understand current staffing gaps and hiring constraints</li>
+          <li>Evaluating staffing levels and response times alongside population growth</li>
+          <li>Supporting long-term planning that aligns personnel needs with the pace of development</li>
+        </ul>
+        <p>Public safety planning should be continuous and forward-looking, with decisions made in a way that supports both those serving in these roles and the residents who rely on them.</p>
+      </div>
+    </div>
+    <div class="q-item">
+      <div class="q-num">Q3 — Developer Relationships</div>
+      <div class="q-text">Royse City is in a rapidly growing area where developer relationships are central to how growth is managed. What does the current environment tell you about how the city manages its relationship with large developers — and what would you do differently?</div>
+      <div class="q-answer">
+        <p>Development decisions have long-term impacts on the character and quality of life of a community.</p>
+        <p>The guiding principle should be straightforward: growth should enhance quality of life, not strain it.</p>
+        <p>Areas of focus include:</p>
+        <ul>
+          <li>Clearer standards within development agreements</li>
+          <li>Greater transparency so residents understand what's being approved and why</li>
+          <li>Consistency throughout the process, not just at the point of initial approval</li>
+        </ul>
+        <p>Development is often described as a partnership, but from a city perspective it should remain grounded in protecting long-term community interests and maintaining alignment with infrastructure and services.</p>
+        <p>A consistent, disciplined approach helps ensure growth is shaped in a way that reflects the needs of residents.</p>
+      </div>
+    </div>
+    <div class="q-item">
+      <div class="q-num">Q4 — Property Tax Rate</div>
+      <div class="q-text">Would you commit to holding or reducing the city property tax rate during your term, or do you believe the demands of a growing city require increased revenue? How would you prioritize the budget?</div>
+      <div class="q-answer">
+        <p>Affordability is a key part of quality of life, and that starts with a disciplined approach to spending.</p>
+        <p>My general position is that the tax rate should be held or reduced, not increased. As the city grows, the focus should be on managing that growth responsibly and prioritizing spending in a way that reduces pressure on residents rather than adding to it.</p>
+        <p>I believe government should focus on core responsibilities, spend carefully, and avoid taking on obligations that outpace its ability to pay for them. That includes being cautious about long-term debt and prioritizing projects based on necessity rather than timing.</p>
+        <p>In practice, that can include:</p>
+        <ul>
+          <li>Focusing spending on essential services like infrastructure and public safety</li>
+          <li>Evaluating projects based on long-term value and financial sustainability</li>
+          <li>Setting aside funds over time to plan for future needs, rather than relying on reactive or short-term solutions</li>
+        </ul>
+        <p>A consistent, measured approach to budgeting helps ensure the city can meet its obligations while minimizing unnecessary strain on residents.</p>
+      </div>
+    </div>
+    <div class="q-item">
+      <div class="q-num">Q5 — Resident Access &amp; Transparency</div>
+      <div class="q-text">If a resident has a concern about a zoning decision or development approval, what is the realistic path for them to be heard — and what would you do to make that process more accessible than it is today?</div>
+      <div class="q-answer">
+        <p>Royse City already provides several ways for residents to stay informed and involved, including public meetings and direct access to council members.</p>
+        <p>One area that can be strengthened is how broadly and consistently information is shared. Expanding communication, within reason, can help ensure more residents are aware of decisions that may affect them and have a meaningful opportunity to stay engaged.</p>
+        <p>That can include:</p>
+        <ul>
+          <li>Making better use of existing communication channels to share updates more proactively</li>
+          <li>Providing clear, timely summaries of upcoming items in a format that's easy to follow</li>
+          <li>Encouraging feedback earlier in the process, before decisions reach a final stage</li>
+        </ul>
+        <p>At the same time, representation isn't limited to who shows up at meetings. It's important that council members consider multiple perspectives and approach decisions in good faith, with a focus on what best supports the community as a whole.</p>
+        <p>A balanced approach—clear communication, accessible input, and thoughtful representation—helps ensure residents feel both informed and represented.</p>
+        <p><em>Thank you for the opportunity to contribute to the voter guide. — Tim</em></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── CINDY TANCREDI ── -->
+<div class="card chl">
+  <div class="card-head">
+    <div class="card-name">Cindy Tancredi</div>
+    <span class="badge bc">Challenger · Place 2</span>
+  </div>
+  <div class="card-cols">
+    <div class="card-col">
+      <div class="fl">Background</div>
+      <div class="ft"><em>No professional background or residency details publicly identified. Has a campaign Facebook page under her personal name.</em></div>
+      <div class="fl">Campaign</div>
+      <div class="ft">Slogan: <strong>"Working Together for a Better Community."</strong> Campaign graphic notes "Political ad paid for by the Cindy Tancredi campaign." Active on personal Facebook. No campaign website. No finance filing.</div>
+    </div>
+    <div class="card-col">
+      <div class="fl">Stated Platform</div>
+      <div class="ft"><em>No detailed platform published beyond campaign slogan. No policy positions found in public sources.</em></div>
+    </div>
+  </div>
+  <div class="resp-block no-response">
+    <div class="resp-label">⏳ No Response Received as of April 27, 2026</div>
+    <div class="record-line">Cindy Tancredi was sent the five candidate questions via Facebook Messenger on April 26, 2026. No response was received before publication of this guide. Her campaign Facebook page exists and is active. Voters may contact her directly at <a href="https://www.facebook.com/cynthia.tancredi" target="_blank">facebook.com/cynthia.tancredi</a> to request her positions on these issues.</div>
+    <div class="record-line" style="margin-top:8px"><strong>What voters know:</strong> She filed to run. She has a campaign committee. Her slogan is "Working Together for a Better Community." Beyond that, no public platform, background, or policy positions have been identified in any public source.</div>
+  </div>
+</div>
+
+<div class="race-div"></div>
+
+<!-- ══════════════════════════════════
+     PLACE NO. 4
+══════════════════════════════════ -->
+<div class="section-header">
+  <span class="splace">Council Place No. 4</span>
+  <h2>Two-Way Race</h2>
+</div>
+
+<div class="office-box">
+  <strong>What does this seat govern?</strong> Same city-wide responsibilities as all council seats. Place 4 is the Deputy Mayor position — this member presides at meetings when the Mayor is absent. <a href="https://www.roysecity.com/223/City-Council" target="_blank">→ Official City Council page</a>
+</div>
+
+<div class="finance-bar">
+  <strong>Campaign Finance:</strong> Wheatley's 2024 Final Campaign Report is on file from his prior race. No 2026 pre-election report was filed by either candidate. <a href="https://www.roysecity.com/347/Campaign-Finance-Reports" target="_blank">→ View all filings</a>
+</div>
+
+<!-- COMPARISON — PLACE 4 -->
+<div class="compare">
+  <div class="compare-title">At-a-Glance Comparison — Place No. 4</div>
+  <div class="legend">
+    <div class="li"><div class="ldot" style="background:#1a3a6b"></div> Matt Wheatley (Incumbent)</div>
+    <div class="li"><div class="ldot" style="background:#4a6fa5"></div> Tony Carrillo (Challenger)</div>
+  </div>
+  <div class="axis">
+    <div class="aname">Years of Public &amp; Civic Service <span class="atag tr">Record</span></div>
+    <div class="aends"><span>No public record</span><span>Extensive record</span></div>
+    <div class="brow"><div class="bmeta"><span class="bname">Matt Wheatley</span><span class="bval">~14 yrs council · Deputy Mayor · Zoning Board</span></div><div class="btrack"><div class="bfill" style="width:83%;background:#1a3a6b"></div></div></div>
+    <div class="brow"><div class="bmeta"><span class="bname">Tony Carrillo</span><span class="bval">Community member since 2013 · responded with full platform</span></div><div class="btrack"><div class="bfill" style="width:10%;background:#4a6fa5"></div></div></div>
+  </div>
+  <div class="axis">
+    <div class="aname">Growth Stance <span class="atag ts">Stated / Record</span></div>
+    <div class="sends"><span>Cautious / Managed Growth</span><span>Pro-Development</span></div>
+    <div class="strack">
+      <div class="smark" style="left:62%;background:#1a3a6b" title="Matt Wheatley">MW</div>
+      <div class="smark" style="left:24%;background:#4a6fa5" title="Tony Carrillo">TC</div>
+    </div>
+  </div>
+  <div class="axis">
+    <div class="aname">Government Experience <span class="atag tr">Record</span></div>
+    <div class="aends"><span>Complete outsider</span><span>Deep govt insider</span></div>
+    <div class="brow"><div class="bmeta"><span class="bname">Matt Wheatley</span><span class="bval">Council 14 yrs · Deputy Mayor · Zoning Board · RCISD</span></div><div class="btrack"><div class="bfill" style="width:87%;background:#1a3a6b"></div></div></div>
+    <div class="brow"><div class="bmeta"><span class="bname">Tony Carrillo</span><span class="bval">No prior government role</span></div><div class="btrack"><div class="bfill" style="width:8%;background:#4a6fa5"></div></div></div>
+  </div>
+  <div class="cnote">Wheatley: 14-year documented record; works as school counselor at RCISD giving direct insight into how growth affects school capacity. Carrillo: responded with detailed platform — explicitly calls for infrastructure-first approach, impact fees, and phased development agreements. Growth stance placed at cautious/managed based on his response. <span class="atag ts">Stated</span> = candidate's own words &nbsp;<span class="atag tr">Record</span> = documented history</div>
+</div>
+
+<!-- ── MATT WHEATLEY ── -->
+<div class="card inc">
+  <div class="card-head">
+    <div class="card-name">Matt Wheatley</div>
+    <span class="badge bi">Incumbent · Deputy Mayor · Place 4</span>
+  </div>
+  <div class="card-cols">
+    <div class="card-col">
+      <div class="fl">Background</div>
+      <div class="ft">Appointed to council Oct. 2011; elected May 2012; re-elected to Place 4. ~14 years continuous service. Deputy Mayor. Master's in School Counseling, Baylor University. School counselor at Royse City ISD. Former Zoning Board. Rotarian, Destination Imagination, youth baseball coach. <a href="https://www.roysecity.com/233/Matt-Wheatley" target="_blank">→ Official profile</a></div>
+    </div>
+    <div class="card-col">
+      <div class="fl">Public Record on Key Issues</div>
+      <div class="ft">Consistent votes on plat approvals and infrastructure throughout Royse City's growth period. Voted with full council to reduce tax rate 2024→2025. His RCISD role gives unique insight into how residential growth affects school capacity.</div>
+    </div>
+  </div>
+  <div class="resp-block record">
+    <div class="resp-label">📋 Public Record — No Direct Response Received as of April 27</div>
+    <div class="q-item">
+      <div class="q-num">Q1 — Growth &amp; Infrastructure</div>
+      <div class="q-text">Royse City has grown from 14,000 to over 32,000 residents since 2020. Would you vote to pause or slow new residential development approvals until roads, water infrastructure, and school capacity catch up — or do you believe development and infrastructure can be built in parallel? Please be specific.</div>
+      <div class="record-line">No individual statement found. Voting record shows consistent approval of residential plat applications and PID bond issues alongside the full council in 2025 sessions. As a school counselor at RCISD, he works daily within an institution directly strained by rapid residential growth.</div>
+    </div>
+    <div class="q-item">
+      <div class="q-num">Q2 — Public Safety Staffing</div>
+      <div class="q-text">The Royse City Professional Firefighters Association has made clear they feel public safety resources are not keeping pace with growth. If elected, what specific action would you take in your first term to address fire, EMS, and police staffing and equipment needs?</div>
+      <div class="record-line">Voted with full council to approve new EMS partnership with AMR, launching January 2026. No individual statement found on firefighter staffing concerns beyond the council vote.</div>
+    </div>
+    <div class="q-item">
+      <div class="q-num">Q3 — Developer Relationships</div>
+      <div class="q-text">Royse City is in a rapidly growing area where developer relationships are central to how growth is managed. What does the current environment tell you about how the city manages its relationship with large developers — and what would you do differently?</div>
+      <div class="record-line"><strong>Clarification:</strong> The D.R. Horton lawsuit is against Rockwall County, not Royse City — specifically over infrastructure cost-sharing requirements for the River Rock development in the unincorporated southern county. Royse City City Council has no direct role. No Wheatley statement on Royse City's own developer relationship management was found.</div>
+    </div>
+    <div class="q-item">
+      <div class="q-num">Q4 — Property Tax Rate</div>
+      <div class="q-text">Would you commit to holding or reducing the city property tax rate during your term, or do you believe the demands of a growing city require increased revenue? How would you prioritize the budget?</div>
+      <div class="record-line">Voted with full council to reduce Royse City's property tax rate from $0.584 (2024) to $0.578 (2025).</div>
+    </div>
+    <div class="q-item">
+      <div class="q-num">Q5 — Resident Access &amp; Transparency</div>
+      <div class="q-text">If a resident has a concern about a zoning decision or development approval, what is the realistic path for them to be heard — and what would you do to make that process more accessible than it is today?</div>
+      <div class="record-line">No individual statement found. Council meetings include a Citizen Participation section open to all residents.</div>
+    </div>
+    <div class="record-source">Sources: <a href="https://www.roysecity.com/233/Matt-Wheatley" target="_blank">roysecity.com/233/Matt-Wheatley</a> · Royse City council minutes 2025 · Herald-Banner tax rate column Sept. 2025</div>
+  </div>
+</div>
+
+<!-- ── TONY CARRILLO ── -->
+<div class="card chl">
+  <div class="card-head">
+    <div class="card-name">Tony Carrillo</div>
+    <span class="badge bc">Challenger · Place 4</span>
+  </div>
+  <div class="card-cols">
+    <div class="card-col">
+      <div class="fl">Background &amp; Campaign</div>
+      <div class="ft">Royse City community member since at least 2013. Married (wife: Stephanie Carrillo). Described by supporters as "a great leader, father, husband and community helper." No prior elected office. Slogan: <strong>"The Peoples Choice."</strong> Campaign active on personal and family Facebook. No campaign website. No finance filing.</div>
+    </div>
+    <div class="card-col">
+      <div class="fl">Stated Platform</div>
+      <div class="ft"><em>No detailed platform or policy positions found in public sources. Campaign materials describe wanting "to be a part of building a better Royse City."</em></div>
+    </div>
+  </div>
+  <div class="resp-block answered">
+    <div class="resp-label">✅ Candidate Response — Received April 26, 2026</div>
+    <div class="q-item">
+      <div class="q-num">Q1 — Growth &amp; Infrastructure</div>
+      <div class="q-text">Royse City has grown from 14,000 to over 32,000 residents since 2020. Would you vote to pause or slow new residential development approvals until roads, water infrastructure, and school capacity catch up — or do you believe development and infrastructure can be built in parallel? Please be specific.</div>
+      <div class="q-answer"><p>Royse City's rapid growth has outpaced key infrastructure systems that are essential to maintaining quality of life. While I recognize that, in theory, development and infrastructure can be built in parallel, our current conditions suggest that growth has already exceeded the capacity of our roads, utilities, schools, and emergency services.</p><p>For that reason, I would support a targeted slowdown—not a blanket freeze—on new residential development approvals until specific infrastructure benchmarks are met. Specifically, I would advocate for:</p><ul><li>Infrastructure-based approval thresholds: New large-scale residential developments should be contingent on demonstrated capacity in key areas such as road throughput, water and wastewater systems, school enrollment capacity, and emergency response times. If those systems are operating near or beyond capacity, approvals should be deferred.</li><li>Phased development agreements: Developers should be required to align build-out timelines with infrastructure delivery.</li><li>Stronger developer participation: Growth should help pay for itself. I would support impact fees or public-private partnerships that ensure developers contribute fairly to the cost of roads, water systems, and public safety infrastructure.</li><li>Prioritization of current residents: Our immediate focus should be on improving traffic flow, upgrading aging infrastructure, and ensuring reliable city services for those who already live here.</li><li>Transparent growth planning: Establishing and publicly communicating clear capacity thresholds and infrastructure timelines will help residents and developers alike understand when and where growth is appropriate.</li></ul><p>I do not support halting growth indefinitely—Royse City's growth is a sign of its strength. However, unmanaged growth that outpaces infrastructure is not sustainable.</p></div>
+    </div>
+    <div class="q-item">
+      <div class="q-num">Q2 — Public Safety Staffing</div>
+      <div class="q-text">The Royse City Professional Firefighters Association has made clear they feel public safety resources are not keeping pace with growth. If elected, what specific action would you take in your first term to address fire, EMS, and police staffing and equipment needs?</div>
+      <div class="q-answer"><p>In my first term, I would focus on three specific actions:</p><ul><li><strong>Establish and fund minimum staffing and response time targets.</strong> We need clearly defined benchmarks for fire, EMS, and police — such as response time goals and staffing ratios per 1,000 residents. I would work with department leadership to adopt these targets and tie future hiring and budgeting directly to them.</li><li><strong>Accelerate hiring and retention of first responders.</strong> I would prioritize competitive pay, benefits, and career development to reduce turnover, while streamlining hiring processes to fill open positions faster. This includes planning ahead — hiring based on projected growth, not just current population.</li><li><strong>Invest in equipment and facilities based on growth patterns.</strong> I would support the timely addition of fire stations, patrol resources, and EMS units in high-growth areas, along with ensuring existing teams have modern, reliable equipment.</li></ul><p>I would also ensure that new development contributes to these public safety needs through impact fees and development agreements, so growth helps fund the stations, equipment, and personnel required to serve new neighborhoods.</p></div>
+    </div>
+    <div class="q-item">
+      <div class="q-num">Q3 — Developer Relationships</div>
+      <div class="q-text">Royse City is in a rapidly growing area where developer relationships are central to how growth is managed. What does the current environment tell you about how the city manages its relationship with large developers — and what would you do differently?</div>
+      <div class="q-answer"><p>The current environment highlights a breakdown in alignment and clarity between the city and major developers. Without speaking to specific legal details, it suggests that expectations around infrastructure obligations, timelines, or responsibilities were either not clearly defined upfront or not consistently enforced. Situations like this are costly, time-consuming, and ultimately impact residents.</p><p>If elected, I would focus on strengthening that relationship in three key ways:</p><ul><li><strong>Clear, enforceable development agreements from day one.</strong> Every major project should have precise language around infrastructure responsibilities, phasing, timelines, and financial commitments. Ambiguity leads to disputes.</li><li><strong>Tie development approvals to infrastructure delivery.</strong> Approvals should be phased and contingent on meeting infrastructure benchmarks — roads, water, public safety capacity, and schools.</li><li><strong>Improve coordination and accountability.</strong> City council, staff, and legal counsel must be fully aligned before agreements are finalized, and there should be regular check-ins to ensure compliance as projects move forward.</li></ul></div>
+    </div>
+    <div class="q-item">
+      <div class="q-num">Q4 — Property Tax Rate</div>
+      <div class="q-text">Would you commit to holding or reducing the city property tax rate during your term, or do you believe the demands of a growing city require increased revenue? How would you prioritize the budget?</div>
+      <div class="q-answer"><p>I would not commit to raising or lowering the property tax rate without a full, detailed understanding of the city's current financial position and future obligations. Responsible leadership requires making decisions based on complete and accurate information, not assumptions.</p><p>That said, my approach is clear: before considering any increase in the tax burden, I would ensure the city is using its existing revenue as efficiently and effectively as possible. In my first term, I would focus on:</p><ul><li>Conducting a thorough budget review to identify inefficiencies and lower-priority expenditures</li><li>Prioritizing core services: public safety, roads and traffic flow, and water and wastewater infrastructure</li><li>Aligning growth with financial sustainability through impact fees and development agreements</li><li>Building a transparent, priority-based budget so residents can see exactly where their tax dollars are going</li></ul><p>My goal would be to hold the line on taxes where possible, but more importantly, to ensure that every dollar collected is spent in a way that directly benefits residents.</p></div>
+    </div>
+    <div class="q-item">
+      <div class="q-num">Q5 — Resident Access &amp; Transparency</div>
+      <div class="q-text">If a resident has a concern about a zoning decision or development approval, what is the realistic path for them to be heard — and what would you do to make that process more accessible than it is today?</div>
+      <div class="q-answer"><p>Royse City does have established processes for residents to raise concerns, but for many residents they can feel difficult to navigate, time-consuming, or unclear. If elected, I would focus on:</p><ul><li><strong>Clear, easy-to-understand communication.</strong> Residents should not have to search through technical documents to understand what's being proposed near their homes. I would support plain language summaries, clear timelines, and accessible online information.</li><li><strong>Earlier and more meaningful public input.</strong> I would advocate for earlier notification and opportunities for input before items reach final approval stages, so feedback can actually influence outcomes.</li><li><strong>Increased accessibility to leadership.</strong> I would make myself available through regular office hours, community forums, or direct communication so concerns don't get lost in the process.</li><li><strong>A more transparent decision-making process.</strong> When decisions are made, residents deserve to understand why — especially on zoning and development issues that directly impact neighborhoods.</li></ul><p>There should always be a realistic, respectful path for residents to be heard — and just as importantly, to know they were listened to.</p></div>
+    </div>
+  </div>
+</div>
+
+<div class="race-div"></div>
+
+<!-- ══════════════════════════════════
+     PLACE NO. 6
+══════════════════════════════════ -->
+<div class="section-header">
+  <span class="splace">Council Place No. 6</span>
+  <h2>Two-Way Race</h2>
+</div>
+
+<div class="office-box">
+  <strong>What does this seat govern?</strong> Same city-wide responsibilities as all council seats — zoning, budgets, infrastructure, economic development, utility rates. <a href="https://www.roysecity.com/223/City-Council" target="_blank">→ Official City Council page</a>
+</div>
+
+<div class="finance-bar">
+  <strong>Campaign Finance:</strong> Crowley's 2024 Final Campaign Report is on file. No 2026 pre-election report was filed by either candidate. <a href="https://www.roysecity.com/347/Campaign-Finance-Reports" target="_blank">→ View all filings</a>
+</div>
+
+<!-- COMPARISON — PLACE 6 -->
+<div class="compare">
+  <div class="compare-title">At-a-Glance Comparison — Place No. 6</div>
+  <div class="legend">
+    <div class="li"><div class="ldot" style="background:#1a3a6b"></div> Tom Crowley (Incumbent)</div>
+    <div class="li"><div class="ldot" style="background:#4a6fa5"></div> Briana Tiffee (Challenger)</div>
+  </div>
+  <div class="axis">
+    <div class="aname">Years of Public &amp; Civic Service <span class="atag tr">Record</span></div>
+    <div class="aends"><span>No public record</span><span>Extensive record</span></div>
+    <div class="brow"><div class="bmeta"><span class="bname">Tom Crowley</span><span class="bval">15+ yrs council · 22-yr USAF · Zoning Board · Chamber · ARB</span></div><div class="btrack"><div class="bfill" style="width:99%;background:#1a3a6b"></div></div></div>
+    <div class="brow"><div class="bmeta"><span class="bname">Briana Tiffee</span><span class="bval">12 yr resident · 11 yr teacher · firefighter-endorsed</span></div><div class="btrack"><div class="bfill" style="width:22%;background:#4a6fa5"></div></div></div>
+  </div>
+  <div class="axis">
+    <div class="aname">Growth Stance <span class="atag ts">Stated / Record</span></div>
+    <div class="sends"><span>Cautious / Managed Growth</span><span>Pro-Development</span></div>
+    <div class="strack">
+      <div class="smark" style="left:66%;background:#1a3a6b" title="Tom Crowley">TC</div>
+      <div class="smark" style="left:28%;background:#4a6fa5" title="Briana Tiffee">BT</div>
+    </div>
+  </div>
+  <div class="axis">
+    <div class="aname">Multi-Sector Experience <span class="atag tr">Record</span></div>
+    <div class="aends"><span>Single career path</span><span>Military + Business + Govt</span></div>
+    <div class="brow"><div class="bmeta"><span class="bname">Tom Crowley</span><span class="bval">USAF 22 yrs · Real estate 26 yrs · Law firm mgmt · Council 15 yrs</span></div><div class="btrack"><div class="bfill" style="width:99%;background:#1a3a6b"></div></div></div>
+    <div class="brow"><div class="bmeta"><span class="bname">Briana Tiffee</span><span class="bval">Education (11 yrs) · parent · community advocate</span></div><div class="btrack"><div class="bfill" style="width:22%;background:#4a6fa5"></div></div></div>
+  </div>
+  <div class="cnote">Crowley: 15-yr council record + extensive multi-sector background; consistent votes approving development alongside chamber/business focus. Tiffee: stated platform explicitly calls for smart growth and responsible leadership; firefighter endorsement cites her recognition of public safety in an expanding community — placing her left of center on the growth spectrum.</div>
+</div>
+
+<!-- ── TOM CROWLEY ── -->
+<div class="card inc">
+  <div class="card-head">
+    <div class="card-name">Tom Crowley</div>
+    <span class="badge bi">Incumbent · Place 6</span>
+  </div>
+  <div class="card-cols">
+    <div class="card-col">
+      <div class="fl">Background</div>
+      <div class="ft">Royse City resident since 2006. First elected May 2010. 22-yr USAF (18 yrs Intelligence/Recon/Surveillance; public relations; Thunderbirds coordination). 26 yrs Texas real estate. 11 yrs Law Firm Area Manager. Former Zoning Board; Rockwall County ARB; RCISD Strategic Planning; Chamber board. Meritorious Service Medal, 8 Air Medals. <a href="https://www.roysecity.com/235/Tom-Crowley" target="_blank">→ Official profile</a></div>
+    </div>
+    <div class="card-col">
+      <div class="fl">Public Record on Key Issues</div>
+      <div class="ft">15-year voting record on zoning, plat approvals, and development. Won 2022 Place 6 race against Max Buck. Voted with full council to reduce tax rate 2024→2025. Chamber board service reflects business/development orientation.</div>
+    </div>
+  </div>
+  <div class="resp-block record">
+    <div class="resp-label">📋 Public Record — No Direct Response Received as of April 27</div>
+    <div class="q-item">
+      <div class="q-num">Q1 — Growth &amp; Infrastructure</div>
+      <div class="q-text">Royse City has grown from 14,000 to over 32,000 residents since 2020. Would you vote to pause or slow new residential development approvals until roads, water infrastructure, and school capacity catch up — or do you believe development and infrastructure can be built in parallel? Please be specific.</div>
+      <div class="record-line">No individual statement found. 15-year voting record includes consistent approval of residential plat applications and development projects across Royse City's growth period. Chamber board service reflects a business- and development-friendly orientation.</div>
+    </div>
+    <div class="q-item">
+      <div class="q-num">Q2 — Public Safety Staffing</div>
+      <div class="q-text">The Royse City Professional Firefighters Association has made clear they feel public safety resources are not keeping pace with growth. If elected, what specific action would you take in your first term to address fire, EMS, and police staffing and equipment needs?</div>
+      <div class="record-line">Voted with full council to approve new EMS partnership with AMR, launching January 2026. His military background (22-yr USAF intelligence operations) gives him a distinctive lens on organizational staffing and resource planning. No individual statement found on firefighter concerns.</div>
+    </div>
+    <div class="q-item">
+      <div class="q-num">Q3 — Developer Relationships</div>
+      <div class="q-text">Royse City is in a rapidly growing area where developer relationships are central to how growth is managed. What does the current environment tell you about how the city manages its relationship with large developers — and what would you do differently?</div>
+      <div class="record-line"><strong>Clarification:</strong> The D.R. Horton lawsuit is against Rockwall County — not Royse City — over infrastructure cost-sharing for the River Rock development in unincorporated southern Rockwall County. Royse City City Council has no direct role in this litigation. No statement from Crowley on Royse City's own developer relationship management was found beyond his voting record.</div>
+    </div>
+    <div class="q-item">
+      <div class="q-num">Q4 — Property Tax Rate</div>
+      <div class="q-text">Would you commit to holding or reducing the city property tax rate during your term, or do you believe the demands of a growing city require increased revenue? How would you prioritize the budget?</div>
+      <div class="record-line">Voted with full council to reduce Royse City's property tax rate from $0.584 (2024) to $0.578 (2025). In 2019, council minutes show Crowley voted alongside the full council to hold the tax rate flat at 62.15 cents — consistent with a pattern of tax rate stability or reduction under growth-driven revenue increases.</div>
+    </div>
+    <div class="q-item">
+      <div class="q-num">Q5 — Resident Access &amp; Transparency</div>
+      <div class="q-text">If a resident has a concern about a zoning decision or development approval, what is the realistic path for them to be heard — and what would you do to make that process more accessible than it is today?</div>
+      <div class="record-line">No individual statement found. His military and law firm management background suggest experience with institutional communication and chain-of-command reporting structures.</div>
+    </div>
+    <div class="record-source">Sources: <a href="https://www.roysecity.com/235/Tom-Crowley" target="_blank">roysecity.com/235/Tom-Crowley</a> · Royse City council minutes 2025 · <a href="https://www.roysecityheraldbanner.com/news/royse-city-council-approves-fiscal-year-2019-20-budget-tax-rate/article_61f2d6e6-da55-11e9-a722-efd3f1f6a3ff.html" target="_blank">Herald-Banner, Sept. 2019 budget vote</a> · Herald-Banner tax rate column Sept. 2025</div>
+  </div>
+</div>
+
+<!-- ── BRIANA TIFFEE ── -->
+<div class="card chl">
+  <div class="card-head">
+    <div class="card-name">Briana Tiffee</div>
+    <span class="badge bc">Challenger · Place 6</span>
+  </div>
+  <div class="card-cols">
+    <div class="card-col">
+      <div class="fl">Background</div>
+      <div class="ft">Royse City resident since 2014 (12 years). Former teacher, 11 years. Parent. Proud community member. <strong>Endorsed by the Royse City Professional Firefighters Association.</strong> Campaign Facebook: <em>"Briana Tiffee for City Council – Place 6"</em> (90 followers, 12 posts). <a href="https://www.facebook.com/profile.php?id=61578446301755" target="_blank">→ Campaign Facebook</a></div>
+      <div class="fl">Campaign</div>
+      <div class="ft">Slogan: <strong>"A New Voice For A Brighter Future."</strong> Full bio: <em>"Dedicated to smart growth, strong neighborhoods, and responsible leadership for Royse City. Proud community member working to keep our city a great place to live, work, and raise a family."</em> No campaign website. No finance filing.</div>
+    </div>
+    <div class="card-col">
+      <div class="fl">Firefighter Endorsement</div>
+      <div class="ft">The Royse City Professional Firefighters Association stated: <em>"Briana is committed to responsible growth and recognizes the critical role that public safety plays in an expanding community."</em> Their endorsement post received 38 reactions — highest engagement of any candidate post found in this research.</div>
+    </div>
+  </div>
+  <div class="resp-block answered">
+    <div class="resp-label">✅ Candidate Response — Received April 26, 2026</div>
+    <div class="q-item">
+      <div class="q-num">Q1 — Growth &amp; Infrastructure</div>
+      <div class="q-answer"><p>Royse City's growth brings opportunity, but infrastructure must keep pace. I do not believe the answer is simply to stop growth entirely, nor to approve development without adequate planning. I support a balanced approach where development and infrastructure move forward together, but only when there is a realistic and enforceable plan for roads, water capacity, drainage, and coordination with schools.</p><p>I would support reviewing each project based on whether current services can handle the impact and whether developers are contributing fairly to needed improvements. Growth should be managed responsibly so existing residents are not left paying the price for poor planning.</p></div>
+    </div>
+    <div class="q-item">
+      <div class="q-num">Q2 — Public Safety Staffing</div>
+      <div class="q-text">The Royse City Professional Firefighters Association has made clear they feel public safety resources are not keeping pace with growth. If elected, what specific action would you take in your first term to address fire, EMS, and police staffing and equipment needs?</div>
+      <div class="q-answer"><p>Public safety must remain a top priority in a growing city. In my first term, I would support a full review of current staffing levels, response times, equipment needs, and future population projections for fire, EMS, and police services.</p><p>From there, I would prioritize phased staffing increases, retention of qualified personnel, and long-term capital planning for vehicles, stations, and equipment. We owe our first responders the resources they need to protect our community safely and effectively.</p></div>
+    </div>
+    <div class="q-item">
+      <div class="q-num">Q3 — Developer Relationships</div>
+      <div class="q-text">Royse City is in a rapidly growing area where developer relationships are central to how growth is managed. What does the current environment tell you about how the city manages its relationship with large developers — and what would you do differently?</div>
+      <div class="q-answer"><p>Without commenting on active litigation, situations like this highlight the importance of clear agreements, strong oversight, and consistent communication between the city and developers.</p><p>As councilmember, I would support transparent development standards, accountability when commitments are not met, and careful review of agreements before approval. Growth works best when expectations are clear and both the city and developers are held to high standards.</p></div>
+    </div>
+    <div class="q-item">
+      <div class="q-num">Q4 — Property Tax Rate</div>
+      <div class="q-text">Would you commit to holding or reducing the city property tax rate during your term, or do you believe the demands of a growing city require increased revenue? How would you prioritize the budget?</div>
+      <div class="q-answer"><p>I understand that property taxes are a major concern for families. I would support holding or reducing the tax rate whenever financially responsible to do so, while still maintaining essential city services and public safety.</p><p>My budgeting priorities would focus first on core services such as police, fire, roads, water infrastructure, and long-term maintenance. I also believe we should regularly review spending for efficiency so taxpayer dollars are used wisely.</p></div>
+    </div>
+    <div class="q-item">
+      <div class="q-num">Q5 — Resident Access &amp; Transparency</div>
+      <div class="q-text">If a resident has a concern about a zoning decision or development approval, what is the realistic path for them to be heard — and what would you do to make that process more accessible than it is today?</div>
+      <div class="q-answer"><p>Residents deserve a clear and realistic path to be heard on zoning and development issues. That starts with better communication: earlier notices, easier-to-find meeting information, online access to proposals, and clear explanations of how to provide input.</p><p>If elected, I would support improving outreach and making public meetings more accessible so working families can participate. Good decisions happen when residents feel informed and included in the process.</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- KEY DATES -->
+<div class="dates-section">
+  <div class="dtitle">Key Dates — May 2, 2026 Election</div>
+  <div class="dgrid">
+    <div class="drow"><div class="dl">Apr. 2</div><div class="dd">Last day to register to vote or update registration</div></div>
+    <div class="drow"><div class="dl">Apr. 20</div><div class="dd">First day of early voting · Last day to apply for ballot by mail (5 p.m.)</div></div>
+    <div class="drow"><div class="dl">Apr. 21</div><div class="dd">⚠ San Jacinto Day — No early voting</div></div>
+    <div class="drow"><div class="dl">Apr. 28</div><div class="dd">Last day of early voting by personal appearance</div></div>
+    <div class="drow hl"><div class="dl">May 2</div><div class="dd">🗳 Election Day — Polls 7 a.m.–7 p.m. · Last day to receive mail ballot</div></div>
+    <div class="drow"><div class="dl">~May 8</div><div class="dd">Earliest date winners may take office (after official canvass)</div></div>
+  </div>
+  <div class="vbox">
+    <h3>How &amp; Where to Vote</h3>
+    <p>Main early voting site: <strong>Rockwall County Elections Office — 1101 E. Yellowjacket Ln., Suite 150, Rockwall, TX 75087</strong>.</p>
+    <p>Royse City spans Rockwall, Collin, and Hunt Counties. Use the TX SOS "Where Do I Vote?" tool to confirm your polling place by address.</p>
+    <p><strong>Voter ID required.</strong> Texas driver's license, TX ID card, U.S. passport, military ID, or Texas Election ID Certificate (EIC).</p>
+    <div class="lrow">
+      <a href="https://www.rockwallvotes.com/wp-content/uploads/2026/03/EV-Schedule-05.02.2026.pdf" target="_blank" class="lbtn">Early Voting Schedule</a>
+      <a href="https://www.rockwallvotes.com/wp-content/uploads/2026/03/ED-Locations-05.02.2026.pdf" target="_blank" class="lbtn">Election Day Locations</a>
+      <a href="https://www.rockwallvotes.com/wp-content/uploads/2026/03/Comprehensive-Sample-Ballot-05.02.2026.pdf" target="_blank" class="lbtn">Sample Ballot</a>
+      <a href="https://www.rockwallvotes.com/" target="_blank" class="lbtn">Rockwall County Elections</a>
+      <a href="https://teamrv-mvp.sos.texas.gov/MVP/mvp.do" target="_blank" class="lbtn">Where Do I Vote?</a>
+      <a href="https://www.roysecity.com/347/Campaign-Finance-Reports" target="_blank" class="lbtn">Campaign Finance Reports</a>
+    </div>
+  </div>
+</div>
+
+<!-- VOTER QUALIFICATIONS -->
+<div class="qual-section">
+  <div class="qtitle">Voter Qualifications</div>
+  <div class="qgrid">
+    <div class="qi"><span class="qck">✓</span> 18 years of age or older on Election Day</div>
+    <div class="qi"><span class="qck">✓</span> United States citizen</div>
+    <div class="qi"><span class="qck">✓</span> No court ruling of mental incompetency</div>
+    <div class="qi"><span class="qck">✓</span> No felony conviction (or sentence completed / pardoned)</div>
+    <div class="qi"><span class="qck">✓</span> Royse City resident on Election Day</div>
+    <div class="qi"><span class="qck">✓</span> Registered voter in Texas</div>
+  </div>
+  <div class="rbox">
+    <strong>Registration by County:</strong><br>
+    • <strong>Rockwall:</strong> <a href="https://www.rockwallvotes.com/voter-information/voter-registration/" target="_blank">rockwallvotes.com</a>
+    &nbsp;·&nbsp; <strong>Collin:</strong> <a href="https://www.collincountytx.gov/Elections/voter-registration-information" target="_blank">collincountytx.gov</a>
+    &nbsp;·&nbsp; <strong>Hunt:</strong> <a href="https://www.huntcounty.net/page/hunt.election" target="_blank">huntcounty.net</a><br><br>
+    <strong>Registration deadline for this election was April 2, 2026.</strong> Register now for the May 26 Primary Runoff and future elections.
+  </div>
+</div>
+
+</div><!-- /main -->
+
+<div class="footer">
+  <div class="fi">
+    <strong>About This Guide</strong><br>
+    Nonpartisan voter guide for Royse City, TX — May 2, 2026 City Council General Election. All seven candidates were sent identical questions via Facebook Messenger on April 26, 2026. Responses from Tim Connors and Briana Tiffee were received and are published verbatim and unedited. For candidates who did not respond, public voting records, official city biographies, campaign finance filings, and news coverage are presented with source links. No endorsements made.
+    <hr class="frule">
+    <strong>Sources:</strong>
+    <a href="https://www.roysecity.com/248/Elections" target="_blank">Royse City Elections</a> ·
+    <a href="https://www.roysecity.com/347/Campaign-Finance-Reports" target="_blank">Campaign Finance Reports</a> ·
+    <a href="https://www.rockwallvotes.com" target="_blank">Rockwall County Elections</a> ·
+    <a href="https://www.sos.state.tx.us/elections/" target="_blank">Texas Secretary of State</a> ·
+    <a href="https://www.roysecityheraldbanner.com" target="_blank">Royse City Herald-Banner</a> ·
+    <a href="https://www.votetexas.gov" target="_blank">VoteTexas.gov</a>
+    <hr class="frule">
+    <em>Guide current as of April 27, 2026. All seven candidates were contacted — challengers via Facebook Messenger, incumbents via Facebook Messenger and their publicly listed city email addresses. <strong style="color:var(--gold-light)">If additional responses are received before Election Day (May 2), this guide will be updated to include them.</strong> Voters are encouraged to contact non-responding candidates directly through their Facebook pages or city contact information.</em>
+  </div>
+</div>
+
+</body>
+</html>
